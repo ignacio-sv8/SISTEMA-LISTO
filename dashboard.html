@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - Estadísticas del Sistema</title>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+     <link rel="stylesheet" href="dashboard.css">
+</head>
+<body>
+    <!-- Mobile Menu Toggle -->
+    <button class="menu-toggle" onclick="toggleSidebar()">☰</button>
+
+    <!-- Sidebar -->
+    <div class="sidebar" id="sidebar">
+        <div class="logo">
+            <h2>Panel de Control</h2>
+            <a href="dashboard.html" class="module-item">HOME</a>
+        </div>
+
+        <div class="module">
+            <div class="module-title">Módulo de Mantención</div>
+            <div class="module-content">
+                <a href="mantencion.html" class="module-item">Maquinaria en Mantención</a>
+                <a href="stock.html" class="module-item">Repuestos Stock</a>
+            </div>
+        </div>
+
+        <div class="module">
+            <div class="module-title">Inventario de Herramientas</div>
+            <div class="module-content">
+                <a href="registrarherramienta.html" class="module-item">Registrar Herramienta</a>
+                <a href="inventario.html" class="module-item">Inventario</a>
+            </div>
+        </div>
+
+        <div class="module">
+            <div class="module-title">Operaciones</div>
+            <div class="module-content">
+                <a href="registrararriendo.html" class="module-item">Registrar Arriendo</a>
+                <a href="arriendo.html" class="module-item">Arriendos Activos</a>
+                <a href="historialarriendo.html" class="module-item">Historial de Arriendos</a>
+            </div>
+        </div>
+    </div>
+
+    <div class="main-content">
+        <div class="dashboard-container">
+            <div class="header">
+                <h1>📊 Trefesa</h1>
+                <p>Sistema de Gestión de Inventario y Mantenimiento</p>
+            </div>
+
+            <!-- Tarjetas de Estadísticas -->
+            <div class="stats-grid">
+                <div class="stat-card disponibles">
+                    <div class="stat-icon">✅</div>
+                    <div class="stat-number" id="stat-disponibles">-</div>
+                    <div class="stat-label">Disponibles</div>
+                </div>
+                <div class="stat-card mantencion">
+                    <div class="stat-icon">🔧</div>
+                    <div class="stat-number" id="stat-mantencion">-</div>
+                    <div class="stat-label">En Mantención</div>
+                </div>
+                <div class="stat-card arriendo">
+                    <div class="stat-icon">📋</div>
+                    <div class="stat-number" id="stat-arriendo">-</div>
+                    <div class="stat-label">En Arriendo</div>
+                </div>
+                <div class="stat-card extraviadas">
+                    <div class="stat-icon">❌</div>
+                    <div class="stat-number" id="stat-extraviadas">-</div>
+                    <div class="stat-label">Extraviadas</div>
+                </div>
+            </div>
+
+            <!-- Gráficos -->
+            <div class="charts-container">
+                <div class="chart-card">
+                    <div class="chart-title">📊 Distribución por Estado</div>
+                    <div class="chart-container">
+                        <canvas id="pieChart"></canvas>
+                    </div>
+                </div>
+                <div class="chart-card">
+                    <div class="chart-title">📈 Estado de Herramientas</div>
+                    <div class="chart-container">
+                        <canvas id="barChart"></canvas>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tablas Resumen -->
+            <div class="tables-container">
+                <div class="table-card">
+                    <div class="table-title">🔧 Máquinas en Mantención</div>
+                    <div id="mantencion-table-container">
+                        <div class="loading">Cargando...</div>
+                    </div>
+                </div>
+                <div class="table-card">
+                    <div class="table-title">📋 Arriendos Activos</div>
+                    <div id="arriendo-table-container">
+                        <div class="loading">Cargando...</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+      <script src="dashboard.js"></script>
+</body>
+</html>
